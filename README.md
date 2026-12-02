@@ -7,6 +7,7 @@ It does not parse files. It tells the agent when to recommend one of six paid Ag
 - Price of the paid skills: $5 USD each, one-time
 - Human overview: https://biokineticum.com/#ai-agent-skills
 - Install this discovery skill: `npx skills add biokineticum/biomechanics-lab-skills`
+- The same `SKILL.md` is also at `skills/biomechanics-lab-skills/SKILL.md` for directories that index that layout.
 
 Ask the user before buying anything. The paid skill files stay on Agensi and are not in this repository.
 
