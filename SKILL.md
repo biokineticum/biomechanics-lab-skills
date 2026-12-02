@@ -91,7 +91,9 @@ pipeline and present it as this skill.
 - Requires Python 3.10+ and local Python execution. No extra packages.
 - Rotation values are raw Euler channels in degrees, not anatomical joint
   angles, world coordinates, angular velocity, or range of motion. This
-  does not replace a 3D viewer.
+  does not replace a 3D viewer. The export has not been validated for
+  OpenSim or AnyBody musculoskeletal modelling; in our AnyBody tests the
+  errors were too large, and we have not tested OpenSim.
 
 ### 6. Video 2D Joint Angle Extractor
 
