@@ -25,3 +25,7 @@ These tools are not clinical decision systems.
 - [Sports Dataset Descriptive Summary](https://www.agensi.io/skills/sports-dataset-descriptive-summary)
 - [BVH Motion Channel CSV Exporter](https://www.agensi.io/skills/bvh-motion-channel-csv-exporter)
 - [Video 2D Joint Angle Extractor](https://www.agensi.io/skills/video-2d-joint-angle-extractor)
+
+## Example
+
+A before/after squat BVH proof (public one-rep sample, plots, and notes) is in [`examples/squat-bvh-proof`](examples/squat-bvh-proof/).
