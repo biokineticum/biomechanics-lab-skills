@@ -23,13 +23,14 @@ The listing is explicit that those Euler values are **not** anatomical joint ang
 
 **How this example was produced.** The paid skill files were not purchased, downloaded, or copied (Agensi does not publish them). Stage 1 of `analyze_bvh_squat.py` **reimplements the documented export pipeline** from the public markdown listing / `SKILL.md`. Stage 2 is a **supplementary analysis that is not part of the $5 skill**: forward kinematics, knee / hip / ankle segment angles, squat-rep detection, and the plots. Those extras exist because a raw 354-column CSV alone is a weak public demonstration. They are labelled as extras on purpose.
 
-The full 55.5 s recording (11 MB) and the full raw-channel CSV (12 MB) are **not** in this repository. What is published here is a one-rep sample, the supplementary tables and plots from the full trial, and the script used to produce them.
+The full 55.5 s recording is included as `squat.bvh` (an anonymous mocap file). A shorter one-rep clip is also here for a quicker look. The 12 MB raw-channel CSV is **not** in this repository; Stage 1 of the script will write a fresh export locally if you run it.
 
 ## Files in this folder
 
 | File | What it is |
 | --- | --- |
-| `squat_one_rep.bvh` | Public sample: one complete stand-to-stand cycle of the deepest squat (690,336 bytes, 188 frames, 3.13 s). Re-parsed after writing; it matches the source slice. |
+| `squat.bvh` | Full recording: 55.5 s, 8 squat reps, nominally 60 fps, 3331 frames, 11,918,507 bytes. This is the file the published numbers and plots were computed from. |
+| `squat_one_rep.bvh` | Shorter sample: one complete stand-to-stand cycle of the deepest squat (690,336 bytes, 188 frames, 3.13 s). Re-parsed after writing; it matches frames 1565–1752 of `squat.bvh`. |
 | `squat_sample_joint_angles.csv` | Supplementary joint-angle table for that clip (time reset to 0). |
 | `squat_reps.csv` | Per-rep table from the **full** 55.5 s trial (8 squats). |
 | `knee_angle_over_time.png` | Left and right knee flexion over the full trial, with reps marked. |
@@ -38,9 +39,9 @@ The full 55.5 s recording (11 MB) and the full raw-channel CSV (12 MB) are **not
 
 ## Before: the original recording
 
-The analysis was run on a local Noitom Perception Neuron file (Axis Studio-style BVH, 6 channels per joint: `X/Y/Zposition` + `X/Y/Zrotation`), recorded 13 January 2026, bodyweight squat.
+The analysis was run on `squat.bvh`, a Noitom Perception Neuron file (Axis Studio-style BVH, 6 channels per joint: `X/Y/Zposition` + `X/Y/Zrotation`), recorded 13 January 2026, bodyweight squat.
 
-- Size of the original file: 11,918,507 bytes (not included here)
+- Size: 11,918,507 bytes (`squat.bvh` in this folder)
 - Skeleton: 59 joints, including fingers; 354 motion channels
 - `Frames: 3331`
 - `Frame Time: 0.016667` s (59.9988 fps, nominally 60 fps)
@@ -90,7 +91,7 @@ Without a script, a typical first-time path is: load the 11 MB BVH in Blender, M
 
 ### Stage 1 — skill-equivalent export
 
-The documented skill output is a CSV with `frame_index`, `time_s`, and the 354 raw channels in file order. Rotations remain Euler degrees; positions remain in the file’s units. The full 12 MB export is not published here. You can reproduce a small equivalent on the sample with Stage 1 of the script.
+The documented skill output is a CSV with `frame_index`, `time_s`, and the 354 raw channels in file order. Rotations remain Euler degrees; positions remain in the file’s units. The 12 MB export is not published here; Stage 1 of the script will write it locally from `squat.bvh` if you run it.
 
 ### Stage 2 — supplementary analysis (not the paid skill)
 
@@ -114,7 +115,7 @@ Reps were taken from hip height (`Hips_Yposition`): local minima at least 15 cm 
 | Knee L/R \|difference\| at peaks | mean 1.1°, max 2.0° |
 | Peak hip flexion (same reps) | L ≈ 101–103°, R ≈ 88–91° (systematic ~13° offset) |
 
-The public sample (`squat_one_rep.bvh`) is that deepest rep: original frames 1565–1752, start and end hip height both about 96 cm. Two complete reps would have exceeded a ~1 MB public-sample target because each frame carries all 354 channels, including fingers.
+The shorter sample (`squat_one_rep.bvh`) is that deepest rep: frames 1565–1752 of `squat.bvh`, start and end hip height both about 96 cm. It was kept as a compact clip; the full trial is in `squat.bvh`.
 
 The eight worked reps are regular, roughly thighs-parallel squats. Peak knee flexion in the 99–108° band, with a hip drop on the order of a thigh length (~45 cm), is plausible for an educational bodyweight squat. It is **not** a validated goniometric or laboratory gold-standard result.
 
@@ -135,19 +136,19 @@ The eight worked reps are regular, roughly thighs-parallel squats. Peak knee fle
 - These angles are 3D segment angles from a single inertial capture. They are not clinical measurements. This is not a clinical decision system.
 - Stage 2 is a demonstration built on the export, not a hidden feature of the $5 listing.
 
-## How to reproduce (on the public sample)
+## How to reproduce
 
-Python 3.10+ is required. Stage 1 (CSV export) uses only the standard library. Stage 2 needs numpy and matplotlib.
+Python 3.10+ is required. Stage 1 (CSV export) uses only the standard library. Stage 2 needs numpy and matplotlib. Running the script on `squat.bvh` reproduces all published numbers, the 8-rep table, and the plots from the full 55.5 s trial.
 
 ```bash
 cd examples/squat-bvh-proof
 python3 -m venv .venv
 .venv/bin/pip install numpy matplotlib
 .venv/bin/python analyze_bvh_squat.py \
-  --input squat_one_rep.bvh \
+  --input squat.bvh \
   --outdir /tmp/squat-proof-out \
   --sampledir /tmp/squat-proof-sample \
   --overwrite
 ```
 
-Omit `--overwrite` if you want the documented “do not overwrite an existing output file” behaviour. Running the script on this 3.13 s clip reproduces the export and the supplementary angles for **one** squat; the published plots and `squat_reps.csv` come from the full 55.5 s trial, which is not in the repository.
+Omit `--overwrite` if you want the documented “do not overwrite an existing output file” behaviour. To rerun only the shorter clip, pass `--input squat_one_rep.bvh` instead; that reproduces the export and supplementary angles for **one** squat, not the full 8-rep table.
