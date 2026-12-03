@@ -1,0 +1,13 @@
+Prędkość (°/s),Ruch,Strona,count,mean,std,min,max
+60,Extension,Left,8,309.5,42.4,259.6,369.5
+60,Extension,Right,8,275.6,52.4,194.3,325.5
+60,Flexion,Left,8,156.6,17.3,134.9,191.8
+60,Flexion,Right,8,140.1,25.1,104.5,169.1
+180,Extension,Left,8,211.6,19.1,177.7,229.7
+180,Extension,Right,8,204.5,27.2,175.3,257.9
+180,Flexion,Left,8,119.9,17.2,96.3,154.0
+180,Flexion,Right,8,111.9,18.1,79.7,131.0
+300,Extension,Left,8,167.5,19.4,133.7,194.4
+300,Extension,Right,8,161.2,31.3,124.3,214.2
+300,Flexion,Left,8,97.6,8.9,82.7,108.7
+300,Flexion,Right,8,100.8,22.0,56.5,129.9

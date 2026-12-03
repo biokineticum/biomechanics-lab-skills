@@ -1,0 +1,8 @@
+speed_deg_s,metric,field,ocr_value,verified_value,note
+60,Peak Torque (N-m),flex_deficit,14.0,1.4,OCR misread (usually a dropped decimal)
+60,AGON/ANTAG Ratio (%),ext_R,447.0,44.7,OCR misread (usually a dropped decimal)
+180,Max. Rep Total Work (J),ext_deficit,45.0,4.5,OCR misread (usually a dropped decimal)
+180,Max. Rep Total Work (J),flex_deficit,14.0,1.4,OCR misread (usually a dropped decimal)
+180,Avg. Power (W),ext_deficit,54.0,5.4,OCR misread (usually a dropped decimal)
+300,Torque at 0.18 (sec),ext_deficit,24.0,2.4,OCR misread (usually a dropped decimal)
+300,Max. Rep Total Work (J),flex_deficit,29.0,2.9,OCR misread (usually a dropped decimal)
