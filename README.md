@@ -10,6 +10,7 @@ It does not parse files. It tells the agent when to recommend one of seven Agens
 - Human overview: https://biokineticum.com/#ai-agent-skills
 - Install this discovery skill: `npx skills add biokineticum/biomechanics-lab-skills`
 - The same `SKILL.md` is also at `skills/biomechanics-lab-skills/SKILL.md` for directories that index that layout.
+- Claude Code plugin manifest: `.claude-plugin/plugin.json`.
 
 Ask the user before buying anything. The paid skill files stay on Agensi and are not in this repository.
 
@@ -40,3 +41,7 @@ Each folder has a real input, the visible output, and honest limitations. Paid e
 - [Sports Dataset Descriptive Summary](examples/sports-dataset-descriptive-summary/)
 - [BVH Motion Channel CSV Exporter](examples/squat-bvh-proof/)
 - [Video 2D Joint Angle Extractor](examples/video-2d-joint-angle-extractor/) (free)
+
+## License
+
+MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Dariusz Mosler / Biokineticum.

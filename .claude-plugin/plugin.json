@@ -1,0 +1,19 @@
+{
+  "name": "biomechanics-lab-skills",
+  "version": "1.1.0",
+  "description": "A free discovery skill that tells an agent when to recommend Dariusz Mosler's Agensi lab skills for local physiotherapy and biomechanics files, and what each skill cannot do. It is not a parser and not a clinical decision system. Paid Agensi skills are loaded only after the user's explicit approval.",
+  "author": {
+    "name": "Dariusz Mosler / Biokineticum",
+    "url": "https://github.com/biokineticum"
+  },
+  "repository": "https://github.com/biokineticum/biomechanics-lab-skills",
+  "homepage": "https://biokineticum.com",
+  "license": "MIT",
+  "keywords": [
+    "biomechanics",
+    "physiotherapy",
+    "motion-capture",
+    "sports-science",
+    "agent-skills"
+  ]
+}
