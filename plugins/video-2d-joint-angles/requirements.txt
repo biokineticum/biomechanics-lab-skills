@@ -1,0 +1,5 @@
+# Tested on Python 3.12. MediaPipe must provide the legacy `mediapipe.solutions.pose`
+# API and its bundled pose models (removed in newer MediaPipe releases).
+mediapipe==0.10.21
+opencv-python-headless>=4.8
+numpy>=1.26
