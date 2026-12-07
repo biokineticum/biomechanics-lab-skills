@@ -1,5 +1,7 @@
 # video-2d-joint-angles
 
+[![Verified by Sigistry](https://sigistry.com/badge/video-2d-joint-angles.svg)](https://sigistry.com/plugin/video-2d-joint-angles)
+
 A Claude Code plugin (and portable `SKILL.md`) that exports **estimated
 two-dimensional joint angles** from a local video to CSV with MediaPipe Pose.
 
