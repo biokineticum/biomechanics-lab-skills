@@ -1,5 +1,7 @@
 # Biomechanics lab skills
 
+[![SkillPass](https://api.skillpass.dev/skills/biomechanics-lab-skills/badge.svg)](https://skillpass.dev/skills/biomechanics-lab-skills)
+
 A free discovery skill for AI agents (Claude Code, Cursor, Codex, and others that read SKILL.md).
 
 It does not parse files. It tells the agent when to recommend one of seven Agensi skills by Dariusz Mosler (Biokineticum) for local physiotherapy and biomechanics files, and what each skill cannot do.
