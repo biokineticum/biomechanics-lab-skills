@@ -40,5 +40,26 @@
         "displacement_cm": 51.905
       }
     ]
+  },
+  "auto_detected_motion_rows": {
+    "channel": "Hips.Yposition",
+    "unit_scale_m_per_unit": 0.056444,
+    "calibration_frame_excluded": true,
+    "analysed_rows": 351,
+    "first_analysed_source_frame": 1,
+    "baseline_m": 0.948,
+    "events": [
+      {
+        "event": 1,
+        "start_source_frame": 156,
+        "peak_source_frame": 193,
+        "end_source_frame": 232,
+        "start_seconds": 1.2917,
+        "peak_seconds": 1.6,
+        "end_seconds": 1.925,
+        "duration_seconds": 0.6333,
+        "displacement_cm": 51.905
+      }
+    ]
   }
 }

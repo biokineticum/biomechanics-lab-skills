@@ -71,10 +71,59 @@ python bvh_calibration_frame.py cmu_07_01_walk.bvh --out-dir /tmp/cmu --skip-cal
 python bvh_calibration_frame.py cmu_13_39_jump.bvh --out-dir /tmp/cmu --events-channel Hips.Yposition
 ```
 
-Without `--skip-calibration-frame` every row is kept (same rows as a plain export), and row 0 is only flagged in the metadata. With `--skip-calibration-frame`, row 0 is removed only if it was flagged.
+These commands show the earlier behaviour: without `--skip-calibration-frame` every row was kept and row 0 was only flagged. Since automatic detection was added, the default run detects and excludes leading calibration frames; use `--keep-calibration-frames` to keep every row (see below). With `--skip-calibration-frame`, row 0 is removed only if it was flagged.
 
 Regression tests (repository root):
 
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+## Automatic detection of leading calibration / T-pose frames
+
+The earlier handling looked only at row 0. `bvh_calibration_frame.py` now detects a **block of leading calibration / T-pose rows** automatically, which can be 0, 1 or several rows, and by default skips them so that the analysis starts at the first motion row.
+
+**Detection rule** (rotation channels only; angles are compared modulo 360°, so Euler wrap-around such as 179° → −179° is not treated as a jump):
+
+1. **Rest / T-pose frame:** at least 80% of the rotation channels are within 2° of 0. BVH rotations are relative to the skeleton rest pose, which for human skeletons is normally a T-pose (arms out to the sides). The fixed CMU calibration pose (seven offsets, the largest 21°) still has about 92% of its rotation channels near 0.
+2. **Leading block:** count the leading rows that are rest / T-pose frames and, from the second row on, are near-identical to row 0 (at least 95% of rotation channels within 1° of row 0). Stop at the first row that fails.
+3. **Discontinuity:** the block is accepted as prepended calibration only if the step from its last row to the next row changes more than 2° in at least 25% of the rotation channels, and that fraction is at least 3× the typical (median) fraction over the next 30 steps of the motion. The block must be followed by at least one motion row.
+
+The rule does not use the CMU offset values, so it also finds the all-zero-rotation bind pose of Axis Studio exports.
+
+| File | Leading calibration frames detected |
+| --- | --- |
+| `cmu_07_01_walk.bvh` (CMU) | **1** (source row 0) |
+| `cmu_13_39_jump.bvh` (CMU) | **1** (source row 0) |
+| Derived copy of `07_01` with row 0 removed | **0** |
+| Derived copy of `13_39` with row 0 removed | **0** |
+| Derived copies with row 0 repeated (3 leading calibration rows) | **3** |
+| `../squat-bvh-proof/squat.bvh` (Axis Studio export, bind pose in row 0) | **1** |
+| `../squat-bvh-proof/squat_one_rep.bvh` (clip without the bind pose) | **0** |
+
+The derived copies are made from the real CMU files only by deleting or repeating row 0; they are test fixtures, not separate recordings.
+
+**Modes**
+
+| Option | Behaviour |
+| --- | --- |
+| (default) | Automatic detection: the detected leading calibration rows are excluded. `frame` and `source_frame` keep the original 0-based BVH row index, and `time_s` starts at 0.0 on the first motion row. |
+| `--keep-calibration-frames` | Disables automatic detection; every row is kept (the default before this change). |
+| `--skip-calibration-frame` | Earlier manual option, unchanged: excludes row 0 only, and only if row 0 was flagged. |
+
+`--keep-calibration-frames` and `--skip-calibration-frame` cannot be combined. The script prints the detected count, for example `Automatic detection: 1 leading calibration frame(s) ...`.
+
+For both CMU files the automatic result is the same as the earlier motion-rows result: `cmu_07_01_walk_channels_auto.csv` and `cmu_13_39_jump_channels_auto.csv` are identical to the corresponding `*_channels_motion_rows.csv` files (316 and 351 rows, first `source_frame` 1, `time_s` 0.0). The jump event on `Hips.Yposition` with automatic detection is the same as with row 0 excluded manually: baseline 0.9480 m, source rows 156 → 193 → 232, 1.2917 s → 1.6000 s → 1.9250 s, 0.6333 s, 51.905 cm.
+
+| File | What it is |
+| --- | --- |
+| `cmu_07_01_walk_channels_auto.csv`, `cmu_13_39_jump_channels_auto.csv` | Channel export with the default automatic detection. |
+| `cmu_07_01_walk_calibration_frame_auto.json`, `cmu_13_39_jump_calibration_frame_auto.json` | Automatic detection result and export metadata, including the detected frame count. |
+
+```bash
+python bvh_calibration_frame.py cmu_13_39_jump.bvh --out-dir /tmp/cmu --events-channel Hips.Yposition
+python bvh_calibration_frame.py cmu_13_39_jump.bvh --out-dir /tmp/cmu --keep-calibration-frames
+python bvh_calibration_frame.py cmu_13_39_jump.bvh --out-dir /tmp/cmu --skip-calibration-frame
+```
+
+**Limitations.** The detector assumes that a prepended calibration pose is close to the skeleton rest pose and is followed by an abrupt change in many channels. A recording that really starts with the subject holding a T-pose, followed by a sudden movement of many joints, could be trimmed; `--keep-calibration-frames` keeps all rows in that case. A prepended pose that is far from the rest pose would not be found. The thresholds were checked on the files listed above only.
