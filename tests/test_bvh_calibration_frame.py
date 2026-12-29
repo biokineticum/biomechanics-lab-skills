@@ -133,10 +133,11 @@ class TestJump1339(unittest.TestCase):
 
 
 class TestExport(unittest.TestCase):
-    def test_default_keeps_all_rows_and_matches_published_channels_csv(self):
+    def test_keep_calibration_frames_keeps_all_rows_and_matches_published_channels_csv(self):
         m = bcf.parse_bvh(WALK)
-        recs, meta = bcf.export_rows(m)
+        recs, meta = bcf.export_rows(m, keep_calibration_frames=True)
         self.assertEqual(len(recs), 317)
+        self.assertEqual(meta["calibration_mode"], "keep_all_rows")
         self.assertFalse(meta["calibration_frame_excluded"])
         self.assertTrue(meta["row0_likely_prepended_calibration_frame"])
         with open(EX / "cmu_07_01_walk_channels.csv", encoding="utf-8-sig") as fh:
@@ -147,6 +148,16 @@ class TestExport(unittest.TestCase):
             self.assertAlmostEqual(float(p["time_s"]), rec["time_s"], places=6)
             for c, v in zip(m.channels, rec["values"]):
                 self.assertEqual(float(p[c]), v)
+
+    def test_default_is_auto_and_excludes_detected_leading_frame(self):
+        for p, n in ((WALK, 317), (JUMP, 352)):
+            m = bcf.parse_bvh(p)
+            recs, meta = bcf.export_rows(m)
+            self.assertEqual(meta["calibration_mode"], "auto")
+            self.assertEqual(meta["auto_detected_leading_calibration_frames"], 1)
+            self.assertEqual(len(recs), n - 1)
+            self.assertEqual(recs[0]["source_frame"], 1)
+            self.assertEqual(recs[0]["time_s"], 0.0)
 
     def test_skip_excludes_row0_preserves_source_frame_and_resets_time(self):
         for p, n in ((WALK, 317), (JUMP, 352)):

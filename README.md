@@ -44,6 +44,10 @@ Each folder has a real input, the visible output, and honest limitations. Paid e
 - [BVH Motion Channel CSV Exporter](examples/squat-bvh-proof/)
 - [Video 2D Joint Angle Extractor](examples/video-2d-joint-angle-extractor/) (free)
 
+## BVH calibration / T-pose frames
+
+The public CMU BVH example includes `bvh_calibration_frame.py`, which detects leading calibration / T-pose frames automatically (on by default). Usage instructions, the detection rule and risks are in [CALIBRATION_FRAME_DETECTION.md](CALIBRATION_FRAME_DETECTION.md); results are in [examples/public-cmu-mocap-bvh/](examples/public-cmu-mocap-bvh/).
+
 ## License
 
 MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Dariusz Mosler / Biokineticum.
