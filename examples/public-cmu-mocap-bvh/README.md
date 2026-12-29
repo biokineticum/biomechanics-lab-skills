@@ -81,6 +81,8 @@ python -m unittest discover -s tests -v
 
 ## Automatic detection of leading calibration / T-pose frames
 
+Usage instructions, the detection rule and risks and limitations: [CALIBRATION_FRAME_DETECTION.md](../../CALIBRATION_FRAME_DETECTION.md).
+
 The earlier handling looked only at row 0. `bvh_calibration_frame.py` now detects a **block of leading calibration / T-pose rows** automatically, which can be 0, 1 or several rows, and by default skips them so that the analysis starts at the first motion row.
 
 **Detection rule** (rotation channels only; angles are compared modulo 360°, so Euler wrap-around such as 179° → −179° is not treated as a jump):
